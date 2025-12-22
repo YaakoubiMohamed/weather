@@ -1,25 +1,29 @@
-<header>
-    <h1>Bienvenue sur l'application météo</h1>
+<div class="weather-app">
+  <!-- Header -->
+  <header class="app-header">
+    <h1>🌤️ Application Météo</h1>
     <p>Recherchez la météo de n'importe quelle ville dans le monde</p>
-    <section>
-        <app-weather-search></app-weather-search>
-    </section>
-</header>
-<main>
-    <div>
-        <app-weather-display></app-weather-display>
+    <app-weather-search></app-weather-search>
+  </header>
 
+  <!-- Main Content -->
+  <main class="app-main">
+    <div class="content-grid">
+      <!-- Left Column: Weather Display & Forecast -->
+      <div class="main-content">
+        <app-weather-display></app-weather-display>
         <app-weather-forecast></app-weather-forecast>
-    </div>
-    <aside>
+      </div>
+
+      <!-- Right Column: Favorites -->
+      <aside class="sidebar">
         <app-favorites></app-favorites>
-        <h3>Villes populaires :</h3>
-        <ul>
-            <li>New York</li>
-            <li>London</li>
-            <li>Tokyo</li>
-            <li>Paris</li>
-            <li>Sydney</li>
-        </ul>
-    </aside>
-</main>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>Données fournies par OpenWeatherMap • Fait avec ❤️ en Angular</p>
+  </footer>
+</div>

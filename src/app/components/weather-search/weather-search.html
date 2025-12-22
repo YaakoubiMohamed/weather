@@ -1,2 +1,37 @@
-<input type="text" placeholder="Entrez le nom de la ville" [(ngModel)]="ville"
-(ngModelChange)="onSearchChange($event)" />
+<div class="search-container">
+  <div class="search-box">
+    <div class="input-wrapper">
+      <input 
+        type="text" 
+        placeholder="🔍 Rechercher une ville..." 
+        [ngModel]="searchQuery()"
+        (ngModelChange)="onInputChange($event)"
+        (keypress)="onKeyPress($event)"
+        (blur)="hideSuggestions()"
+        (focus)="showSuggestions.set(suggestions().length > 0)"
+        class="search-input"
+        autocomplete="off"
+      />
+      
+      <!-- Suggestions dropdown -->
+      @if (showSuggestions() && suggestions().length > 0) {
+        <ul class="suggestions-list">
+          @for (suggestion of suggestions(); track suggestion.lat + suggestion.lon) {
+            <li class="suggestion-item" (mousedown)="selectSuggestion(suggestion)">
+              <span class="city-name">{{ suggestion.name }}</span>
+              <span class="city-details">
+                @if (suggestion.state) {
+                  {{ suggestion.state }}, 
+                }
+                {{ suggestion.country }}
+              </span>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+    <button (click)="onSearch()" class="search-button">
+      Rechercher
+    </button>
+  </div>
+</div>

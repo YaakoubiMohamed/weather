@@ -1,1 +1,89 @@
-<p>weather-display works!</p>
+<!-- Loading State -->
+@if (isLoading()) {
+  <div class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Chargement des données météo...</p>
+  </div>
+}
+
+<!-- Error State -->
+@if (error()) {
+  <div class="error-container">
+    <span class="error-icon">⚠️</span>
+    <p>{{ error() }}</p>
+  </div>
+}
+
+<!-- Weather Data -->
+@if (weather(); as w) {
+  <div class="weather-card">
+    <!-- Header with city name and favorite button -->
+    <div class="weather-header">
+      <div class="city-info">
+        <h2>{{ w.name }}, {{ w.sys.country }}</h2>
+        <p class="date">{{ formatTime(w.dt) | date:'EEEE d MMMM yyyy':'':'fr' }}</p>
+      </div>
+      <button 
+        class="favorite-btn" 
+        (click)="toggleFavorite()"
+        [class.active]="isFavorite()"
+      >
+        {{ isFavorite() ? '❤️' : '🤍' }}
+      </button>
+    </div>
+
+    <!-- Main weather display -->
+    <div class="weather-main">
+      <img [src]="getIconUrl(w.weather[0].icon)" [alt]="w.weather[0].description" class="weather-icon">
+      <div class="temperature">
+        <span class="temp-value">{{ w.main.temp | number:'1.0-0' }}</span>
+        <span class="temp-unit">°C</span>
+      </div>
+      <p class="weather-description">{{ w.weather[0].description }}</p>
+    </div>
+
+    <!-- Weather details -->
+    <div class="weather-details">
+      <div class="detail-item">
+        <span class="detail-icon">🌡️</span>
+        <div class="detail-info">
+          <span class="detail-label">Ressenti</span>
+          <span class="detail-value">{{ w.main.feels_like | number:'1.0-0' }}°C</span>
+        </div>
+      </div>
+      <div class="detail-item">
+        <span class="detail-icon">💧</span>
+        <div class="detail-info">
+          <span class="detail-label">Humidité</span>
+          <span class="detail-value">{{ w.main.humidity }}%</span>
+        </div>
+      </div>
+      <div class="detail-item">
+        <span class="detail-icon">💨</span>
+        <div class="detail-info">
+          <span class="detail-label">Vent</span>
+          <span class="detail-value">{{ w.wind.speed }} m/s</span>
+        </div>
+      </div>
+      <div class="detail-item">
+        <span class="detail-icon">🌡️</span>
+        <div class="detail-info">
+          <span class="detail-label">Pression</span>
+          <span class="detail-value">{{ w.main.pressure }} hPa</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sunrise & Sunset -->
+    <div class="sun-times">
+      <div class="sun-item">
+        <span class="sun-icon">🌅</span>
+        <span>Lever: {{ formatTime(w.sys.sunrise) | date:'HH:mm' }}</span>
+      </div>
+      <div class="sun-item">
+        <span class="sun-icon">🌇</span>
+        <span>Coucher: {{ formatTime(w.sys.sunset) | date:'HH:mm' }}</span>
+      </div>
+    </div>
+  </div>
+}

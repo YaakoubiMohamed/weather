@@ -1,1 +1,19 @@
-
+@if (forecast().length > 0) {
+  <div class="forecast-container">
+    <h3 class="forecast-title">📅 Prévisions sur 5 jours</h3>
+    <div class="forecast-grid">
+      @for (day of forecast(); track day.dt) {
+        <div class="forecast-card">
+          <p class="forecast-day">{{ formatDate(day.dt) | date:'EEE':'':'fr' }}</p>
+          <p class="forecast-date">{{ formatDate(day.dt) | date:'d MMM':'':'fr' }}</p>
+          <img [src]="getIconUrl(day.weather[0].icon)" [alt]="day.weather[0].description" class="forecast-icon">
+          <p class="forecast-temp">{{ day.main.temp | number:'1.0-0' }}°C</p>
+          <p class="forecast-desc">{{ day.weather[0].description }}</p>
+          <div class="forecast-details">
+            <span>💧 {{ day.main.humidity }}%</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}

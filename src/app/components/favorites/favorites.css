@@ -1,0 +1,97 @@
+.favorites-container {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.favorites-section,
+.popular-section {
+  margin-bottom: 25px;
+}
+
+.favorites-section:last-child,
+.popular-section:last-child {
+  margin-bottom: 0;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 15px;
+}
+
+.favorites-list,
+.popular-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.favorite-item,
+.popular-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  background: rgba(99, 102, 241, 0.1);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.favorite-item:hover,
+.popular-item:hover {
+  background: rgba(99, 102, 241, 0.2);
+  transform: translateX(5px);
+}
+
+.city-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.remove-btn {
+  background: rgba(239, 68, 68, 0.1);
+  border: none;
+  color: #ef4444;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.remove-btn:hover {
+  background: #ef4444;
+  color: white;
+}
+
+.popular-item {
+  justify-content: flex-start;
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.popular-item:hover {
+  color: #6366f1;
+}
+
+.empty-message {
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 10px;
+  margin: 0;
+}

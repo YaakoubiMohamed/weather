@@ -1,1 +1,30 @@
-<p>favorites works!</p>
+<div class="favorites-container">
+  <!-- Favorites Section -->
+  <div class="favorites-section">
+    <h3>❤️ Villes favorites</h3>
+    @if (favorites().length > 0) {
+      <ul class="favorites-list">
+        @for (city of favorites(); track city) {
+          <li class="favorite-item" (click)="searchCity(city)">
+            <span class="city-name">{{ city }}</span>
+            <button class="remove-btn" (click)="removeFavorite(city, $event)">✕</button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty-message">Aucune ville favorite. Recherchez une ville et cliquez sur ❤️ pour l'ajouter.</p>
+    }
+  </div>
+
+  <!-- Popular Cities Section -->
+  <div class="popular-section">
+    <h3>🌍 Villes populaires</h3>
+    <ul class="popular-list">
+      @for (city of popularCities; track city) {
+        <li class="popular-item" (click)="searchCity(city)">
+          {{ city }}
+        </li>
+      }
+    </ul>
+  </div>
+</div>
